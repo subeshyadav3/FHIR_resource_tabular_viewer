@@ -20,14 +20,23 @@ const Header = ({
     // Don't trigger search on keystroke - only on button click or Enter
   };
 
-  const handleSearchSubmit = () => {
+  const handleSearchSubmit = (event) => {
+    if (event) {
+      event.preventDefault();
+    }
     // Trigger search when button is clicked or Enter is pressed
     onSearchChange && onSearchChange(localSearchTerm);
   };
 
   const handleKeyPress = (event) => {
     if (event.key === "Enter") {
-      handleSearchSubmit();
+      handleSearchSubmit(event);
+      return;
+    }
+
+    if (event.key === "Escape" && localSearchTerm) {
+      event.preventDefault();
+      handleClearSearch();
     }
   };
 
@@ -225,7 +234,7 @@ const Header = ({
               type="text"
               value={localSearchTerm}
               onChange={handleSearchInputChange}
-              onKeyPress={handleKeyPress}
+              onKeyDown={handleKeyPress}
               placeholder="Search patients by name or ID..."
               style={{
                 padding: "0.5rem 2.5rem 0.5rem 2.5rem",
